@@ -1,0 +1,6 @@
+[submodule "infra-repo"]
+	path = infra-repo
+	url = https://github.com/ssh-javi/05-infra-repo.git
+[submodule "app-repo"]
+	path = app-repo
+	url = https://github.com/ssh-javi/05-app-repo.git

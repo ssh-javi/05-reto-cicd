@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: go-sre-api
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/ssh-javi/05-infra-repo.git' # Repo del Día 5
+    targetRevision: HEAD
+    path: apps
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: argo-prod
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
